@@ -126,6 +126,10 @@ html:has(.mnu[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(min-width:768px){.sx{transition:visibility 0s .2s}.sx.on{transition-delay:0s}.sx:not(.on) :is(a,button){pointer-events:none}.sk{transition:opacity .2s,transform 0s .2s}.sx.on .sk{transition:opacity .45s .18s,transform .75s .18s cubic-bezier(.16,1,.3,1)}.sb{opacity:0;transition:opacity .2s}.sx.on .sb{opacity:1;transition:opacity .4s .25s}}
 @keyframes snf{0%{clip-path:inset(-20% -4% -20% 104%);animation-timing-function:cubic-bezier(.3,.6,.2,1)}10%{clip-path:inset(-20% -4%);animation-timing-function:linear}100%{clip-path:inset(-20% 104% -20% -4%)}}
 .pm>a{isolation:isolate;background:inherit}
+/* even room around the banners: counted from the first thing you see in the picture, not from the picture's edge (--t --b white above and below on phone, --T --B on desktop, from white_css() in home_final.py) */
+.ps.wb,.ps.sm{--k:1;--u:var(--T);--v:var(--B);--ga:104px;--gt:46px;padding-top:0}.ps.sm{--k:.6}.wb .bn{margin-top:calc(var(--ga) - var(--u)*var(--k)*100%)}.ps.wb .sh{margin-top:calc(var(--gt) - var(--v)*var(--k)*100%)}
+@media(max-width:960px){.ps.sm{--k:.76}}@media(max-width:767px){.ps.wb,.ps.sm{--u:var(--t);--v:var(--b);--ga:66px;--gt:18px}.ps.sm{--k:.84}}
+@media(max-width:767px){.ps#s5{--ga:54px}}
 /* glass header: real refraction in Chromium (filter built by glass.js), frosted glass everywhere else.
    Two looks: dark glass with white icons over the film and dark cards, clear white glass with black icons over the page. */
 .nvz,.nvz.stk{--gt:#aab6cc0a;--gl:saturate(1.7) contrast(.8) brightness(.75);--gh:#ffffff70;--gs:#ffffff2e;--gb:#00000000;background:none;border-color:transparent;isolation:isolate;color:#fff}
@@ -192,7 +196,7 @@ details[open] .np li{animation:rv-up .8s var(--go) backwards}details[open] .me .
 .snk{position:absolute;z-index:2;inset:auto 24px 20px;height:46px;border-radius:23px;background:#fff;color:#000;font-weight:600}.snk:not(:focus-visible){width:1px;height:1px;inset:auto auto 0 0;overflow:hidden;clip-path:inset(50%)}.won .snk{display:none}
 .snt{position:fixed;z-index:18;left:0;top:50%;width:44px;height:112px;margin-top:-56px;display:grid;place-items:center;border:0;border-radius:0 10px 10px 0;background:#becde2 url(media/z/snow-tab.webp) center/cover;color:#24365c;font-size:15px;font-weight:600;text-shadow:0 1px 0 #ffffffb3;box-shadow:0 4px 14px #0003;transition:transform .4s cubic-bezier(.16,1,.3,1),visibility .4s}.snt span{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap}.snt[hidden]{display:grid;visibility:hidden;transform:translateX(-100%)}@media(hover:hover){.snt:hover{transform:translateX(3px)}}@media(min-width:768px){.snt{top:auto;bottom:96px;margin:0}}@media(max-width:767px){.snt{width:38px;height:100px;font-size:14px}.snt:after{content:"";position:absolute;inset:0 -6px 0 0}}
 @media(prefers-reduced-motion:reduce){.sno,.snt{transition:none}}
-
+#s5{--t:0.078;--b:0.052;--T:0.055;--B:0.039}#s6{--t:0.015;--b:0.021;--T:0.014;--B:0.019}#s7{--t:0.061;--b:0.055;--T:0.036;--B:0.032}#s8{--t:0.056;--b:0.037;--T:0.034;--B:0.022}#s11{--t:0.070;--b:0.050;--T:0.040;--B:0.030}#s13{--t:0.072;--b:0.027;--T:0.044;--B:0.017}#s15p{--t:0.090;--b:0.034;--T:0.055;--B:0.021}
 /* this page */
 .nvz{margin-bottom:0!important}html{scroll-padding-top:96px}
 /* finished collection page (zoydou collection system): head, links between collections, search + filter pills, grid, drawer on the right */
