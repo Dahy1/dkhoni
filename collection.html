@@ -149,6 +149,26 @@ html:has(.mnu[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(prefers-reduced-transparency:reduce){
 .nvz,.nvz.stk,.nvz.stk[data-under~=dark]{--gt:#0d1016}.nvz.stk:not([data-under~=dark]){--gt:#fff}
 .nvz::before,.nvz.gl::before{-webkit-backdrop-filter:none;backdrop-filter:none}.nvz::after{background:none}}
+/* discover the collections: the zoydou store's own row. Three layers per collection drift at their own depth; the one in the middle is full size, its neighbours wait small beside it */
+.dkc{--mid:50%;position:relative}
+.dkc-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:3rem calc((100% - var(--mid))/2) 1rem;scroll-padding-inline:calc((100% - var(--mid))/2)}.dkc-t::-webkit-scrollbar{display:none}
+.dkc-s{--f:0;flex:0 0 100%;min-width:0;scroll-snap-align:center;container-type:inline-size}.dkc-s:nth-child(2){--f:1}.dkc.on .dkc-s{--f:0}
+.dkc-s a{display:flex;flex-direction:column;align-items:center;-webkit-user-drag:none}
+.dkc-v{position:relative;width:100%;aspect-ratio:1194/896;transform:scale(calc(.58 + .42*var(--f)));transform-origin:50% 70%;will-change:transform}
+.dkc-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transform:translate3d(calc(var(--side,0)*var(--dx)),calc(var(--py,0)*var(--dy)),0)}
+.dkc-v img:nth-child(1){--dx:5%;--dy:14px}.dkc-v img:nth-child(2){--dx:-4%;--dy:-10px}.dkc-v img:nth-child(3){--dx:-13%;--dy:-34px}
+.dkc-x{display:flex;flex-direction:column;align-items:center;transform:translateY(calc((1 - var(--f))*-9.5cqw)) scale(calc(.8 + .2*var(--f)))}.dkc-x b{font-size:21px;font-weight:600;line-height:1.35}.dkc-x .lk{margin-top:6px}
+.dkc .pg{width:min(360px,60%);overflow:hidden}.dkc .pg i{width:12.5%;will-change:transform}
+.dkc .ca{top:42%}.dkc:hover .ca{opacity:1}
+.dkc-s.vis img{will-change:transform,translate,rotate;backface-visibility:hidden}
+.dkc-s.vis img:nth-child(1){animation:dkc1 9s ease-in-out -5s infinite alternate,dkc2 13s ease-in-out -2s infinite alternate}
+.dkc-s.vis img:nth-child(2){animation:dkc3 6.5s ease-in-out -2s infinite alternate,dkc4 10s ease-in-out -4s infinite alternate}
+.dkc-s.vis img:nth-child(3){animation:dkc5 5.2s ease-in-out infinite alternate,dkc6 8.5s ease-in-out -3s infinite alternate}
+.dkc:not(.near) img{animation-play-state:paused!important}
+@keyframes dkc1{from{translate:8px -10px}to{translate:-8px 10px}}@keyframes dkc2{from{rotate:-.5deg}to{rotate:.5deg}}@keyframes dkc3{from{translate:-5px 12px}to{translate:5px -12px}}@keyframes dkc4{from{rotate:-.6deg}to{rotate:.6deg}}@keyframes dkc5{from{translate:10px 18px}to{translate:-10px -18px}}@keyframes dkc6{from{rotate:.8deg}to{rotate:-.8deg}}
+@media(hover:hover) and (pointer:fine){.dkc.on .dkc-t{scroll-snap-type:none}.dkc-t.drag{cursor:grabbing}}
+@media(max-width:999.98px){.dkc{--mid:58%}.dkc-v{transform:scale(calc(.58 + .82*var(--f)))}.dkc-t{padding-block:22% 2.5rem}.dkc-x{transform:translateY(calc((1 - var(--f))*-9.5cqw + var(--f)*9.5cqw)) scale(calc(.8 + .2*var(--f)))}.dkc-x b{font-size:18px}.dkc .pg{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.dkc-v img{animation:none!important;transform:none}}
 /* REVEALS: one idea, light comes up and things settle into place. reveal.js marks the parts, plays each once, then removes every trace.
    words  titles rise out of their line            up    everything else: one soft rise, always a whole piece
    row    cards: a closed row opens to its spacing
@@ -196,7 +216,7 @@ details[open] .np li{animation:rv-up .8s var(--go) backwards}details[open] .me .
 .snk{position:absolute;z-index:2;inset:auto 24px 20px;height:46px;border-radius:23px;background:#fff;color:#000;font-weight:600}.snk:not(:focus-visible){width:1px;height:1px;inset:auto auto 0 0;overflow:hidden;clip-path:inset(50%)}.won .snk{display:none}
 .snt{position:fixed;z-index:18;left:0;top:50%;width:44px;height:112px;margin-top:-56px;display:grid;place-items:center;border:0;border-radius:0 10px 10px 0;background:#becde2 url(media/z/snow-tab.webp) center/cover;color:#24365c;font-size:15px;font-weight:600;text-shadow:0 1px 0 #ffffffb3;box-shadow:0 4px 14px #0003;transition:transform .4s cubic-bezier(.16,1,.3,1),visibility .4s}.snt span{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap}.snt[hidden]{display:grid;visibility:hidden;transform:translateX(-100%)}@media(hover:hover){.snt:hover{transform:translateX(3px)}}@media(min-width:768px){.snt{top:auto;bottom:96px;margin:0}}@media(max-width:767px){.snt{width:38px;height:100px;font-size:14px}.snt:after{content:"";position:absolute;inset:0 -6px 0 0}}
 @media(prefers-reduced-motion:reduce){.sno,.snt{transition:none}}
-#s5{--t:0.078;--b:0.052;--T:0.055;--B:0.039}#s6{--t:0.015;--b:0.021;--T:0.014;--B:0.019}#s7{--t:0.061;--b:0.055;--T:0.036;--B:0.032}#s8{--t:0.056;--b:0.037;--T:0.034;--B:0.022}#s11{--t:0.070;--b:0.050;--T:0.040;--B:0.030}#s13{--t:0.072;--b:0.027;--T:0.044;--B:0.017}#s15p{--t:0.090;--b:0.034;--T:0.055;--B:0.021}
+#s5{--t:0.078;--b:0.052;--T:0.055;--B:0.039}#s6{--t:0.046;--b:0.040;--T:0.031;--B:0.027}#s7{--t:0.061;--b:0.055;--T:0.036;--B:0.032}#s8{--t:0.056;--b:0.037;--T:0.034;--B:0.022}#s11{--t:0.070;--b:0.050;--T:0.040;--B:0.030}#s13{--t:0.072;--b:0.027;--T:0.044;--B:0.017}#s15p{--t:0.090;--b:0.034;--T:0.055;--B:0.021}
 /* this page */
 .nvz{margin-bottom:0!important}html{scroll-padding-top:96px}
 /* finished collection page (zoydou collection system): head, links between collections, search + filter pills, grid, drawer on the right */
@@ -276,8 +296,11 @@ details[open] .np li{animation:rv-up .8s var(--go) backwards}details[open] .me .
 .cb-t{padding-block:4px 2px}
 .cb-m::after{display:none}
 @media(max-width:767px){.cb-m{aspect-ratio:var(--m)}.cb-cut img{-webkit-mask:linear-gradient(#0000,#000 5% 93%,#0000);mask:linear-gradient(#0000,#000 5% 93%,#0000)}}
-/* a picture cut at its side ends clean, no fade, so the row of collections must not run over it */
+/* a picture that fills its frame: the row of collections must not run over it */
 @media(min-width:1000px){.cb:has(.cb-cut) .cb-c{margin-inline-end:0}.cb-cut{flex-basis:52%}.cb-cut img{object-position:right center}}
+
+/* the inner side of a full picture melts into the page, beside the title */
+@media(min-width:1000px){.cb-cut{-webkit-mask:linear-gradient(to left,#0000,#000 15%);mask:linear-gradient(to left,#0000,#000 15%)}}
 </style><script>if('IntersectionObserver'in window&&Element.prototype.getAnimations&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rv0')</script></head><body>
 <a class="an" id="s1" hidden href="collection.html?c=bundles"><picture><source media="(max-width:767px)" srcset="media/z/anno-m.webp" width="1170" height="152"><img src="media/z/anno-d.webp" width="2880" height="212" loading="lazy" alt="شتوية دخوني: خصومات تبدأ من 49% إلى 70%، وتوصيل مجاني داخل السعودية فوق 249 ريال"></picture></a>
 <header id="s2" class="nvz stk"><div class="nr"><button class="mn" aria-label="القائمة" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button><span class="lc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3.600 6 3.600 9s-.600 6-3.600 9c-3-3-3.600-6-3.600-9S9 6 12 3z"/></svg>العربية</span><span class="lc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500C4 5.600 7.600 4 12 4s8 1.600 8 3.500S16.400 11 12 11 4 9.400 4 7.500zM4 7.500v9C4 18.400 7.600 20 12 20s8-1.600 8-3.500v-9M4 12c0 1.900 3.600 3.500 8 3.500s8-1.600 8-3.500"/></svg>السعودية</span></div><a class="q-lg" href="./" aria-label="دخوني، الرئيسية"><img class="lg" src="media/z/logo.webp" width="860" height="117" alt="دخوني"></a><div class="nl"><button class="ic ac" aria-label="حسابي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a3 3 0 100 6 3 3 0 000-6zM6.200 18.500c1-2.300 3.200-3.500 5.800-3.500s4.800 1.200 5.800 3.500"/></svg></button><button class="ic" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.300 15.300L20.500 20.500"/></svg></button><button class="ic q-bg" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v11.500A2.500 2.500 0 0116.500 21h-9A2.500 2.500 0 015 18.500zM5 7l1.500-3.500h11L19 7M9 10.500c0 3.600 6 3.600 6 0"/></svg></button></div></header>
@@ -465,9 +488,9 @@ addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFra
 /* finished collection page. CARDS = the shared card of every product, NEW = pictures only this page has, P and COL = the store data (data.js) */
 {
 /* title, one line, banner picture, products when they differ from COL. s = side of the picture is cut, so it melts */
-const X={perfumes:['كل العطور','من العود الثقيل إلى المسك الخفيف','perfumes'],dkhoon:['مجموعة دخون','عود وجلد وعنبر بروح جديدة','dkhoon',1],signature:['مجموعة سجنتشر','توابل دافية وكراميل','signature'],london:['مجموعة لندن','LADY وMISS وSENSE، بالعطر والبخور','london',1],jewelry:['مجموعة المجوهرات','ورد وياسمين ومسك، ناعمة وتلمع','jewelry'],private:['مجموعة برايفت','زعفران وعود للأمسيات الخاصة','private'],sheikhs:['مجموعة الشيوخ','عنبر وبخور، حضور يسبقك للمجلس','sheikhs'],hadara:['مجموعة الحضارة','خمس مدن خليجية، ولكل مدينة ريحتها','hadara'],
+const X={perfumes:['كل العطور','من العود الثقيل إلى المسك الخفيف','perfumes'],dkhoon:['مجموعة دخون','عود وجلد وعنبر بروح جديدة','dkhoon',1],signature:['مجموعة سجنتشر','توابل دافية وكراميل','signature',1],london:['مجموعة لندن','LADY وMISS وSENSE، بالعطر والبخور','london',1],jewelry:['مجموعة المجوهرات','ورد وياسمين ومسك، ناعمة وتلمع','jewelry'],private:['مجموعة برايفت','زعفران وعود للأمسيات الخاصة','private'],sheikhs:['مجموعة الشيوخ','عنبر وبخور، حضور يسبقك للمجلس','sheikhs'],hadara:['مجموعة الحضارة','خمس مدن خليجية، ولكل مدينة ريحتها','hadara'],
 bundles:['الباقات','عطور أكثر بسعر أقل','winter',1],winter:['خوي الشتاء','عود بالأثمان، ومعه مبخرة هدية','khoy',1],kits:['أطقم وهدايا','أطقم جاهزة للإهداء، وأحجام صغيرة للسفر','diva',1],incense:['البخور والعود','للبيت والمجلس والضيوف','incense'],musk:['المسك','مسك خام ودهن، بالوزن اللي يناسبك','musk']},
-MORE={kits:'diva jota legacy force kit7 spray4 kit15 love2'},MR={perfumes:'1170/726',jewelry:'1170/794',sheikhs:'1170/863',hadara:'1170/820',incense:'1170/827',musk:'1170/700',dkhoon:'1170/789',signature:'1170/614',london:'1170/900',private:'1170/870',winter:'1036/840',khoy:'1170/840',diva:'1170/880'};
+MORE={kits:'diva jota legacy force kit7 spray4 kit15 love2'},MR={perfumes:'1170/726',jewelry:'1170/794',sheikhs:'1170/863',hadara:'1170/820',incense:'1170/827',musk:'1170/700',dkhoon:'1170/789',signature:'1170/837',london:'1170/900',private:'1170/870',winter:'1036/840',khoy:'1170/840',diva:'1170/880'};
 
 const FAM={pinkish:'زهري فاكهي',pegasus:'خشبي دافي',blue:'منعش مائي',vanilla:'حلو خشبي',couture:'منعش خشبي',shiny:'عنبري حلو',noone:'مسكي زهري',velvetd:'زهري عنبري',glory:'خشبي حلو',opera:'زهري فاكهي',doha:'زهري عنبري',gold:'عنبري دافي',pmusk:'مسكي زهري',sapphire:'منعش مسكي',lady150:'زهري حلو',lady75:'زهري حلو',sense150:'مسكي خشبي',sense75:'مسكي خشبي'},
 SEA={'ص':'blue titan couture haneet charming dubai riyadh miss150 miss75 dec2 khayal belqis reflection pinkish sapphire','ش':'oud leather amber kahilan vanilla desert black silver velvet tears zayed muscat abudhabi crown gold rosegold tiamo opera noir glory pegasus'};
@@ -538,7 +561,7 @@ const HEAD=[['h1,h2','words'],['p,.lk','up',150,70]],M=[
 ['.dv',['li','up'],['.db','up',300]],
 ['.stg',['.sc','stage'],['.sn','up',860,60],['.sx.on .sk','up',820],['.sx.on .sb','up',920]],
 ['.rvb',['','up'],['h2','words',150],['header p','up',250],['.rvs>b','count',200],['small','up',400],['.rvt button','up',400,70]],
-['.rm',['','up']],['.car .pg',['','soft']],
+['.rm',['','up']],['.dkc',['','soft']],['.car .pg',['','soft']],
 ['.mi>img',['','soft']],['.mi .pn',['','pin'],['i','count',200]],['.bc',['','up']],
 ['.tr>div',['','up']],
 ['.fc',['','up'],['.fb,.fl>div','up',150,70],['.wm','soft',150],['.py li','up',350,30]],
